@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Grocery W1">
-<title>Grocery · Week 1</title>
+<meta name="apple-mobile-web-app-title" content="Grocery">
+<title>Nova Grocery</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,-apple-system,sans-serif;background:#111114;color:#e0e0e0;font-size:15px;max-width:480px;margin:0 auto;padding-bottom:48px}
@@ -20,11 +20,11 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111114;color:#e0
 .sec-hdr{display:flex;align-items:center;gap:8px;padding:13px 14px;cursor:pointer;user-select:none}
 .sec-lbl{font-size:11px;font-weight:700;letter-spacing:0.07em;flex:1;color:#888}
 .sec-cnt{font-size:11px;color:#333}
-.sec-chev{font-size:14px;color:#444;font-weight:300;transition:transform 0.2s;display:inline-block}
+.sec-chev{font-size:14px;color:#444;transition:transform 0.2s;display:inline-block}
 .sec-chev.open{transform:rotate(90deg)}
 .sec-items{display:flex;flex-direction:column}
 .sec-items.collapsed{display:none}
-.item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:0.5px solid #2e2e35;cursor:pointer;transition:opacity 0.15s;min-height:48px}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:0.5px solid #2e2e35;cursor:pointer;min-height:48px;transition:opacity 0.15s}
 .item.checked{opacity:0.32}
 .chk{width:24px;height:24px;border-radius:50%;border:1.5px solid #333;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#10b981;transition:all 0.15s}
 .item.checked .chk{background:#065f46;border-color:#10b981}
@@ -32,78 +32,166 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111114;color:#e0
 .item.checked .iname{text-decoration:line-through;color:#444}
 .iqty{font-size:13px;color:#7F77DD;font-weight:500;white-space:nowrap}
 .item.checked .iqty{color:#2e2e35}
+.note{font-size:11px;color:#444;margin:10px 12px 0;padding:10px 14px;border:0.5px solid #2e2e35;border-radius:8px;line-height:1.6}
 .reset-btn{display:block;margin:14px 12px 0;width:calc(100% - 24px);padding:13px;background:transparent;border:0.5px solid #2e2e35;border-radius:10px;font-size:13px;color:#555;cursor:pointer;text-align:center}
 </style>
 </head>
 <body>
 <div class="header">
-  <div class="htitle">Grocery · Week 1</div>
-  <div class="hsub">Nova meal plan</div>
+  <div class="htitle">Grocery</div>
+  <div class="hsub">This week · 1 person</div>
   <div class="prog-row">
-    <span class="prog-txt" id="pt">0 / 35</span>
+    <span class="prog-txt" id="pt">0 / 0</span>
     <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
   </div>
 </div>
-<div class="section"><div class="sec-hdr" data-key="produce"><span class="sec-lbl">FRESH PRODUCE</span><span class="sec-cnt">11 items</span><span class="sec-chev">›</span></div><div class="sec-items collapsed"><div class="item" data-name="Spinach"><div class="chk"></div><div class="iname">Spinach</div><div class="iqty">480 g</div></div><div class="item" data-name="Broccoli"><div class="chk"></div><div class="iname">Broccoli</div><div class="iqty">720 g</div></div><div class="item" data-name="Cherry tomatoes"><div class="chk"></div><div class="iname">Cherry tomatoes</div><div class="iqty">600 g</div></div><div class="item" data-name="Courgette"><div class="chk"></div><div class="iname">Courgette</div><div class="iqty">450 g</div></div><div class="item" data-name="Sweet potato"><div class="chk"></div><div class="iname">Sweet potato</div><div class="iqty">600 g</div></div><div class="item" data-name="Cucumber"><div class="chk"></div><div class="iname">Cucumber</div><div class="iqty">400 g</div></div><div class="item" data-name="Garlic"><div class="chk"></div><div class="iname">Garlic</div><div class="iqty">60 g</div></div><div class="item" data-name="Onion"><div class="chk"></div><div class="iname">Onion</div><div class="iqty">300 g</div></div><div class="item" data-name="Lemon"><div class="chk"></div><div class="iname">Lemon</div><div class="iqty">6 units</div></div><div class="item" data-name="Banana"><div class="chk"></div><div class="iname">Banana</div><div class="iqty">4 units</div></div><div class="item" data-name="Mixed berries"><div class="chk"></div><div class="iname">Mixed berries</div><div class="iqty">480 g</div></div></div></div><div class="section"><div class="sec-hdr" data-key="protein"><span class="sec-lbl">MEAT & FISH</span><span class="sec-cnt">6 items</span><span class="sec-chev">›</span></div><div class="sec-items collapsed"><div class="item" data-name="Salmon fillet"><div class="chk"></div><div class="iname">Salmon fillet</div><div class="iqty">1.2 kg</div></div><div class="item" data-name="Chicken breast"><div class="chk"></div><div class="iname">Chicken breast</div><div class="iqty">900 g</div></div><div class="item" data-name="Mackerel fillet"><div class="chk"></div><div class="iname">Mackerel fillet</div><div class="iqty">600 g</div></div><div class="item" data-name="Turkey mince"><div class="chk"></div><div class="iname">Turkey mince</div><div class="iqty">540 g</div></div><div class="item" data-name="Eggs"><div class="chk"></div><div class="iname">Eggs</div><div class="iqty">18 units</div></div><div class="item" data-name="Beef strips"><div class="chk"></div><div class="iname">Beef strips</div><div class="iqty">540 g</div></div></div></div><div class="section"><div class="sec-hdr" data-key="dairy"><span class="sec-lbl">DAIRY & EGGS</span><span class="sec-cnt">2 items</span><span class="sec-chev">›</span></div><div class="sec-items collapsed"><div class="item" data-name="Greek yogurt"><div class="chk"></div><div class="iname">Greek yogurt</div><div class="iqty">1.2 kg</div></div><div class="item" data-name="Feta cheese"><div class="chk"></div><div class="iname">Feta cheese</div><div class="iqty">150 g</div></div></div></div><div class="section"><div class="sec-hdr" data-key="grains"><span class="sec-lbl">GRAINS & PASTA</span><span class="sec-cnt">5 items</span><span class="sec-chev">›</span></div><div class="sec-items collapsed"><div class="item" data-name="Brown rice"><div class="chk"></div><div class="iname">Brown rice</div><div class="iqty">480 g</div></div><div class="item" data-name="Quinoa"><div class="chk"></div><div class="iname">Quinoa</div><div class="iqty">400 g</div></div><div class="item" data-name="Wholegrain pasta"><div class="chk"></div><div class="iname">Wholegrain pasta</div><div class="iqty">320 g</div></div><div class="item" data-name="Oats"><div class="chk"></div><div class="iname">Oats</div><div class="iqty">525 g</div></div><div class="item" data-name="Wholegrain toast"><div class="chk"></div><div class="iname">Wholegrain toast</div><div class="iqty">14 slices</div></div></div></div><div class="section"><div class="sec-hdr" data-key="canned"><span class="sec-lbl">CANNED & LEGUMES</span><span class="sec-cnt">2 items</span><span class="sec-chev">›</span></div><div class="sec-items collapsed"><div class="item" data-name="Chickpeas"><div class="chk"></div><div class="iname">Chickpeas</div><div class="iqty">525 g</div></div><div class="item" data-name="Green lentils"><div class="chk"></div><div class="iname">Green lentils</div><div class="iqty">450 g</div></div></div></div><div class="section"><div class="sec-hdr" data-key="oils"><span class="sec-lbl">OILS & CONDIMENTS</span><span class="sec-cnt">6 items</span><span class="sec-chev">›</span></div><div class="sec-items collapsed"><div class="item" data-name="Olive oil"><div class="chk"></div><div class="iname">Olive oil</div><div class="iqty">180 ml</div></div><div class="item" data-name="Walnuts"><div class="chk"></div><div class="iname">Walnuts</div><div class="iqty">90 g</div></div><div class="item" data-name="Almonds"><div class="chk"></div><div class="iname">Almonds</div><div class="iqty">75 g</div></div><div class="item" data-name="Tahini"><div class="chk"></div><div class="iname">Tahini</div><div class="iqty">60 g</div></div><div class="item" data-name="Soy sauce"><div class="chk"></div><div class="iname">Soy sauce</div><div class="iqty">60 ml</div></div><div class="item" data-name="Sesame oil"><div class="chk"></div><div class="iname">Sesame oil</div><div class="iqty">30 ml</div></div></div></div><div class="section"><div class="sec-hdr" data-key="spices"><span class="sec-lbl">SPICES & HERBS</span><span class="sec-cnt">3 items</span><span class="sec-chev">›</span></div><div class="sec-items collapsed"><div class="item" data-name="Cumin"><div class="chk"></div><div class="iname">Cumin</div><div class="iqty">15 g</div></div><div class="item" data-name="Ginger"><div class="chk"></div><div class="iname">Ginger</div><div class="iqty">40 g</div></div><div class="item" data-name="Black pepper"><div class="chk"></div><div class="iname">Black pepper</div><div class="iqty">10 g</div></div></div></div>
-<button class="reset-btn" id="resetBtn">↺ Uncheck all</button>
+
+<div class="section">
+  <div class="sec-hdr"><span class="sec-lbl">FRESH PRODUCE</span><span class="sec-cnt">16 items</span><span class="sec-chev">›</span></div>
+  <div class="sec-items collapsed">
+    <div class="item" data-name="Aubergine"><div class="chk"></div><div class="iname">Aubergine</div><div class="iqty">200g</div></div>
+    <div class="item" data-name="Banana"><div class="chk"></div><div class="iname">Banana</div><div class="iqty">2 units</div></div>
+    <div class="item" data-name="Carrot"><div class="chk"></div><div class="iname">Carrot</div><div class="iqty">250g</div></div>
+    <div class="item" data-name="Cauliflower"><div class="chk"></div><div class="iname">Cauliflower</div><div class="iqty">100g</div></div>
+    <div class="item" data-name="Cherry tomatoes"><div class="chk"></div><div class="iname">Cherry tomatoes</div><div class="iqty">300g</div></div>
+    <div class="item" data-name="Courgette"><div class="chk"></div><div class="iname">Courgette</div><div class="iqty">150g</div></div>
+    <div class="item" data-name="Cucumber"><div class="chk"></div><div class="iname">Cucumber</div><div class="iqty">160g</div></div>
+    <div class="item" data-name="Garlic"><div class="chk"></div><div class="iname">Garlic</div><div class="iqty">1 head</div></div>
+    <div class="item" data-name="Green beans"><div class="chk"></div><div class="iname">Green beans</div><div class="iqty">300g</div></div>
+    <div class="item" data-name="Lemon"><div class="chk"></div><div class="iname">Lemon</div><div class="iqty">6 units</div></div>
+    <div class="item" data-name="Mixed berries"><div class="chk"></div><div class="iname">Mixed berries</div><div class="iqty">200g</div></div>
+    <div class="item" data-name="Mushrooms"><div class="chk"></div><div class="iname">Mushrooms</div><div class="iqty">80g</div></div>
+    <div class="item" data-name="Onion"><div class="chk"></div><div class="iname">Onion</div><div class="iqty">3 medium</div></div>
+    <div class="item" data-name="Orange"><div class="chk"></div><div class="iname">Orange</div><div class="iqty">2 units</div></div>
+    <div class="item" data-name="Sweet pepper red"><div class="chk"></div><div class="iname">Sweet pepper, red</div><div class="iqty">3 units</div></div>
+    <div class="item" data-name="Tomato"><div class="chk"></div><div class="iname">Tomato</div><div class="iqty">150g</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-hdr"><span class="sec-lbl">MEAT & FISH</span><span class="sec-cnt">10 items</span><span class="sec-chev">›</span></div>
+  <div class="sec-items collapsed">
+    <div class="item" data-name="Beef lean"><div class="chk"></div><div class="iname">Beef, lean</div><div class="iqty">320g</div></div>
+    <div class="item" data-name="Chicken breast"><div class="chk"></div><div class="iname">Chicken breast</div><div class="iqty">660g</div></div>
+    <div class="item" data-name="Chicken thigh"><div class="chk"></div><div class="iname">Chicken thigh</div><div class="iqty">200g</div></div>
+    <div class="item" data-name="Eggs"><div class="chk"></div><div class="iname">Eggs</div><div class="iqty">6 units</div></div>
+    <div class="item" data-name="Lamb lean"><div class="chk"></div><div class="iname">Lamb, lean</div><div class="iqty">160g</div></div>
+    <div class="item" data-name="Mackerel"><div class="chk"></div><div class="iname">Mackerel</div><div class="iqty">200g</div></div>
+    <div class="item" data-name="Salmon"><div class="chk"></div><div class="iname">Salmon</div><div class="iqty">180g</div></div>
+    <div class="item" data-name="Sea bass"><div class="chk"></div><div class="iname">Sea bass</div><div class="iqty">180g</div></div>
+    <div class="item" data-name="Trout"><div class="chk"></div><div class="iname">Trout</div><div class="iqty">200g</div></div>
+    <div class="item" data-name="Turkey breast"><div class="chk"></div><div class="iname">Turkey breast</div><div class="iqty">320g</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-hdr"><span class="sec-lbl">DAIRY & EGGS</span><span class="sec-cnt">2 items</span><span class="sec-chev">›</span></div>
+  <div class="sec-items collapsed">
+    <div class="item" data-name="Greek yogurt"><div class="chk"></div><div class="iname">Greek yogurt, full fat</div><div class="iqty">900g</div></div>
+    <div class="item" data-name="Milk"><div class="chk"></div><div class="iname">Milk</div><div class="iqty">400ml</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-hdr"><span class="sec-lbl">GRAINS & PASTA</span><span class="sec-cnt">6 items</span><span class="sec-chev">›</span></div>
+  <div class="sec-items collapsed">
+    <div class="item" data-name="Brown rice"><div class="chk"></div><div class="iname">Brown rice</div><div class="iqty">500g dry</div></div>
+    <div class="item" data-name="Bulgur"><div class="chk"></div><div class="iname">Bulgur wheat</div><div class="iqty">400g dry</div></div>
+    <div class="item" data-name="Granola"><div class="chk"></div><div class="iname">Granola</div><div class="iqty">150g</div></div>
+    <div class="item" data-name="Oats"><div class="chk"></div><div class="iname">Oats</div><div class="iqty">300g</div></div>
+    <div class="item" data-name="Whole grain basmati rice"><div class="chk"></div><div class="iname">Whole grain basmati rice</div><div class="iqty">160g dry</div></div>
+    <div class="item" data-name="Whole grain bread"><div class="chk"></div><div class="iname">Whole grain bread</div><div class="iqty">1 loaf</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-hdr"><span class="sec-lbl">CANNED & LEGUMES</span><span class="sec-cnt">3 items</span><span class="sec-chev">›</span></div>
+  <div class="sec-items collapsed">
+    <div class="item" data-name="Chickpeas"><div class="chk"></div><div class="iname">Chickpeas</div><div class="iqty">1 can (400g)</div></div>
+    <div class="item" data-name="Lentils"><div class="chk"></div><div class="iname">Puy lentils / green lentils</div><div class="iqty">200g dry</div></div>
+    <div class="item" data-name="White beans"><div class="chk"></div><div class="iname">White beans</div><div class="iqty">1 can (400g)</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-hdr"><span class="sec-lbl">OILS & CONDIMENTS</span><span class="sec-cnt">10 items</span><span class="sec-chev">›</span></div>
+  <div class="sec-items collapsed">
+    <div class="item" data-name="Almonds"><div class="chk"></div><div class="iname">Almonds</div><div class="iqty">80g</div></div>
+    <div class="item" data-name="Chia seeds"><div class="chk"></div><div class="iname">Chia seeds</div><div class="iqty">30g</div></div>
+    <div class="item" data-name="Honey"><div class="chk"></div><div class="iname">Honey</div><div class="iqty">30g</div></div>
+    <div class="item" data-name="Miso paste"><div class="chk"></div><div class="iname">Miso paste</div><div class="iqty">25g</div></div>
+    <div class="item" data-name="Mixed nuts"><div class="chk"></div><div class="iname">Mixed nuts</div><div class="iqty">60g</div></div>
+    <div class="item" data-name="Olive oil"><div class="chk"></div><div class="iname">Olive oil, extra virgin</div><div class="iqty">200ml</div></div>
+    <div class="item" data-name="Olives"><div class="chk"></div><div class="iname">Olives, mixed</div><div class="iqty">40g</div></div>
+    <div class="item" data-name="Tahini"><div class="chk"></div><div class="iname">Tahini</div><div class="iqty">20g</div></div>
+    <div class="item" data-name="Tomato paste"><div class="chk"></div><div class="iname">Tomato paste</div><div class="iqty">20g</div></div>
+    <div class="item" data-name="Walnuts"><div class="chk"></div><div class="iname">Walnuts</div><div class="iqty">60g</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-hdr"><span class="sec-lbl">SPICES & HERBS</span><span class="sec-cnt">5 items</span><span class="sec-chev">›</span></div>
+  <div class="sec-items collapsed">
+    <div class="item" data-name="Black pepper"><div class="chk"></div><div class="iname">Black pepper</div><div class="iqty">small jar</div></div>
+    <div class="item" data-name="Coriander ground"><div class="chk"></div><div class="iname">Coriander, ground</div><div class="iqty">small jar</div></div>
+    <div class="item" data-name="Cumin"><div class="chk"></div><div class="iname">Cumin</div><div class="iqty">small jar</div></div>
+    <div class="item" data-name="Ginger"><div class="chk"></div><div class="iname">Ginger, fresh</div><div class="iqty">50g</div></div>
+    <div class="item" data-name="Turmeric"><div class="chk"></div><div class="iname">Turmeric, powder</div><div class="iqty">small jar</div></div>
+  </div>
+</div>
+
+<div class="note">
+  Grains = dry weight to buy.<br>
+  Canned legumes = drained weight.<br>
+  Fatty fish: Mon mackerel · Wed trout · Fri salmon
+</div>
+
+<button class="reset-btn" id="rb">Uncheck all</button>
+
 <script>
-var KEY='nova_g1';
-var checked=JSON.parse(localStorage.getItem(KEY)||'{}');
-var total=35;
+var K='nova_gw';
+var c=JSON.parse(localStorage.getItem(K)||'{}');
+var total=0;
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(checked));}catch(e){}}
-
-function updateProg(){
-  var done=Object.keys(checked).length;
-  var pct=total>0?Math.round(done/total*100):0;
-  document.getElementById('pt').textContent=done+' / '+total;
+function sv(){try{localStorage.setItem(K,JSON.stringify(c));}catch(e){}}
+function up(){
+  var d=Object.keys(c).length;
+  if(!total){total=document.querySelectorAll('.item').length;}
+  var pct=total>0?Math.round(d/total*100):0;
+  document.getElementById('pt').textContent=d+' / '+total;
   document.getElementById('pf').style.width=pct+'%';
 }
-
-function applyState(){
+function tgl(el){
+  var n=el.dataset.name;
+  if(c[n])delete c[n];else c[n]=true;
+  sv();ap();
+}
+function ts(hdr){
+  var it=hdr.nextElementSibling;
+  var ch=hdr.querySelector('.sec-chev');
+  it.classList.toggle('collapsed');
+  ch.classList.toggle('open');
+}
+function rst(){c={};sv();ap();}
+function ap(){
   document.querySelectorAll('.item').forEach(function(el){
-    var name=el.dataset.name;
-    if(checked[name]){el.classList.add('checked');el.querySelector('.chk').textContent='✓';}
+    var n=el.dataset.name;
+    if(c[n]){el.classList.add('checked');el.querySelector('.chk').textContent='\u2713';}
     else{el.classList.remove('checked');el.querySelector('.chk').textContent='';}
   });
-  updateProg();
+  up();
 }
-
-// Item toggle — touchend for mobile reliability
 document.querySelectorAll('.item').forEach(function(el){
-  el.addEventListener('touchend',function(e){
-    e.preventDefault();
-    var name=el.dataset.name;
-    if(checked[name])delete checked[name];else checked[name]=true;
-    save();applyState();
-  });
-  el.addEventListener('click',function(){
-    var name=el.dataset.name;
-    if(checked[name])delete checked[name];else checked[name]=true;
-    save();applyState();
-  });
+  el.addEventListener('touchend',function(e){e.preventDefault();tgl(el);});
+  el.addEventListener('click',function(){tgl(el);});
 });
-
-// Section toggle
-document.querySelectorAll('.sec-hdr').forEach(function(hdr){
-  function toggle(){
-    var items=hdr.nextElementSibling;
-    var chev=hdr.querySelector('.sec-chev');
-    items.classList.toggle('collapsed');
-    chev.classList.toggle('open');
-  }
-  hdr.addEventListener('touchend',function(e){e.preventDefault();toggle();});
-  hdr.addEventListener('click',toggle);
+document.querySelectorAll('.sec-hdr').forEach(function(h){
+  h.addEventListener('touchend',function(e){e.preventDefault();ts(h);});
+  h.addEventListener('click',function(){ts(h);});
 });
-
-// Reset
-function resetAll(){
-  checked={};save();applyState();
-}
-document.getElementById('resetBtn').addEventListener('touchend',function(e){e.preventDefault();resetAll();});
-document.getElementById('resetBtn').addEventListener('click',resetAll);
-
-applyState();
+document.getElementById('rb').addEventListener('touchend',function(e){e.preventDefault();rst();});
+document.getElementById('rb').addEventListener('click',rst);
+ap();
 </script>
 </body>
 </html>
