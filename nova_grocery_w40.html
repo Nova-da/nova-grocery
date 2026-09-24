@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Grocery — 29 Sept–5 Oct 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f8f8f6;
+    color: #1a1a1a;
+    padding-bottom: 40px;
+  }
+  header {
+    background: #ffffff;
+    border-bottom: 0.5px solid #d0d0d0;
+    padding: 16px 20px 12px;
+    position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { font-size: 18px; font-weight: 700; color: #1a1a1a; }
+  header p  { font-size: 12px; color: #888; margin-top: 2px; }
+  .progress-bar {
+    height: 3px; background: #e0e0e0; margin-top: 10px; border-radius: 0;
+  }
+  .progress-fill {
+    height: 100%; background: #2d6a2d; width: 0%;
+    transition: width 0.3s ease;
+  }
+  section { margin: 16px 16px 0; }
+  section h2 {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #888; margin-bottom: 6px;
+    padding-left: 4px;
+  }
+  ul { list-style: none; background: #ffffff; border: 0.5px solid #d8d8d8; }
+  li.item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 14px; border-bottom: 0.5px solid #ebebeb;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s;
+    user-select: none; -webkit-user-select: none;
+  }
+  li.item:last-child { border-bottom: none; }
+  li.item.done {
+    background: #f4f4f2;
+  }
+  li.item.done .name { color: #aaa; text-decoration: line-through; }
+  li.item.done .qty  { color: #ccc; }
+  .check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 1.5px solid #c0c0c0; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  li.item.done .check {
+    background: #2d6a2d; border-color: #2d6a2d;
+  }
+  li.item.done .check::after {
+    content: '';
+    width: 6px; height: 11px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg) translate(-1px, -1px);
+    display: block;
+  }
+  .name { flex: 1; font-size: 15px; }
+  .qty  { font-size: 13px; color: #555; white-space: nowrap; }
+  .clear-btn {
+    display: block; margin: 24px 16px 0;
+    padding: 14px; text-align: center;
+    background: #fff; border: 0.5px solid #d0d0d0;
+    font-size: 14px; color: #888; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .clear-btn:active { background: #f0f0f0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Grocery List</h1>
+  <p>29 September – 5 October 2026 · 1 person</p>
+  <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+</header>
+
+      <section>
+        <h2>Meat & Poultry</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Beef, Lean, Raw</span>
+              <span class="qty">160 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Chicken Breast, Raw</span>
+              <span class="qty">650 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Chicken Stock, Low Sodium</span>
+              <span class="qty">350 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Chicken Thigh, Raw</span>
+              <span class="qty">200 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Egg, Whole, Raw</span>
+              <span class="qty">100 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Lamb, Lean, Raw</span>
+              <span class="qty">160 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Turkey Breast, Raw</span>
+              <span class="qty">320 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Whole Chicken Or Chicken Pieces</span>
+              <span class="qty">1 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Fish & Seafood</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Cod, Raw</span>
+              <span class="qty">180 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Salmon Fillet, Raw</span>
+              <span class="qty">180 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Sea Bass, Raw</span>
+              <span class="qty">180 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Sea Bream, Raw</span>
+              <span class="qty">200 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Vegetables</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Aubergine, Raw</span>
+              <span class="qty">200 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Black Pepper</span>
+              <span class="qty">to taste</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Black Pepper, Ground</span>
+              <span class="qty">24 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Broccoli, Raw</span>
+              <span class="qty">100 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Carrot, Raw</span>
+              <span class="qty">860 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Cauliflower</span>
+              <span class="qty">300 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Cherry Tomatoes, Raw</span>
+              <span class="qty">570 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Coriander, Seed</span>
+              <span class="qty">3 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Courgette, Raw</span>
+              <span class="qty">180 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Cucumber, Raw</span>
+              <span class="qty">140 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Fennel Bulb</span>
+              <span class="qty">200 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Fresh Coriander</span>
+              <span class="qty">10 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Fresh Parsley</span>
+              <span class="qty">10 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Fresh Thyme And Rosemary</span>
+              <span class="qty">a few sprigs</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Leek, Raw</span>
+              <span class="qty">200 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Mushrooms, Raw</span>
+              <span class="qty">140 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Onion</span>
+              <span class="qty">320 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Onion, Raw</span>
+              <span class="qty">300 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Seasonal Vegetables (Fennel, Carrot, Leek)</span>
+              <span class="qty">400 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Sweet Pepper, Red</span>
+              <span class="qty">150 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Sweet Pepper, Red, Raw</span>
+              <span class="qty">80 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Sweet Pepper, Red, Roasted</span>
+              <span class="qty">100 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Tomato Paste</span>
+              <span class="qty">35 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Tomato, Raw</span>
+              <span class="qty">630 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Legumes</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">White Beans, Cooked</span>
+              <span class="qty">390 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Other</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Coke, Orangina</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Coffee</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Cereal</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Milk, Lactose Free</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Water Glasses</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Hand Soap</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Wipes</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Paper Towels</span>
+
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Grains & Bread</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Bulgur, Cooked</span>
+              <span class="qty">570 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Bread</span>
+
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Whole Grain Bread</span>
+              <span class="qty">60 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Dairy</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Creme Fraiche</span>
+              <span class="qty">30 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Skyr</span>
+              <span class="qty">240 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Oils & Fats</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Olive Oil, Extra Virgin</span>
+              <span class="qty">265 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Fruit</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Lemon Juice</span>
+              <span class="qty">60 ml</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Lemon, Raw</span>
+              <span class="qty">95 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Orange</span>
+              <span class="qty">1 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Walnuts</span>
+              <span class="qty">25 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Condiments</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Capers</span>
+              <span class="qty">15 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Miso Paste</span>
+              <span class="qty">30 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Olives, Mixed</span>
+              <span class="qty">100 g</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Stock</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Vegetable Stock</span>
+              <span class="qty">1500 ml</span>
+            </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Spices & Herbs</h2>
+        <ul>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Cumin, Ground</span>
+              <span class="qty">12 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Cumin, Seed</span>
+              <span class="qty">8 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Ginger, Fresh</span>
+              <span class="qty">15 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Ginger, Raw</span>
+              <span class="qty">10 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Oregano, Dried</span>
+              <span class="qty">3 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Paprika, Smoked</span>
+              <span class="qty">3 g</span>
+            </li>
+            <li class="item">
+              <span class="check"></span>
+              <span class="name">Turmeric, Ground</span>
+              <span class="qty">5 g</span>
+            </li>
+        </ul>
+      </section>
+<div class="clear-btn" id="clearBtn">Reset all</div>
+<script>
+  const STORAGE_KEY = 'grocery_2026w40';
+  function getState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { return {}; }
+  }
+  function saveState(s) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch(e) {}
+  }
+  function updateProgress() {
+    const all = document.querySelectorAll('.item');
+    const done = document.querySelectorAll('.item.done');
+    document.getElementById('prog').style.width = (all.length ? (done.length/all.length*100) : 0) + '%';
+  }
+  function toggleItem(el) {
+    el.classList.toggle('done');
+    const s = getState();
+    const key = el.querySelector('.name').textContent.trim();
+    s[key] = el.classList.contains('done');
+    saveState(s);
+    updateProgress();
+  }
+  function clearAll() {
+    document.querySelectorAll('.item.done').forEach(el => el.classList.remove('done'));
+    saveState({});
+    updateProgress();
+  }
+
+  // Attach events — touch devices get touchend only, mouse devices get click only
+  function attachItem(el) {
+    let touchMoved = false;
+    el.addEventListener('touchstart', () => { touchMoved = false; }, { passive: true });
+    el.addEventListener('touchmove',  () => { touchMoved = true;  }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (touchMoved) return;
+      e.preventDefault(); // blocks the ghost click that follows
+      toggleItem(el);
+    });
+    el.addEventListener('click', (e) => {
+      // Only fires on real mouse clicks (touch ghost clicks are blocked above)
+      toggleItem(el);
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    // Restore saved state
+    const s = getState();
+    document.querySelectorAll('.item').forEach(el => {
+      const key = el.querySelector('.name').textContent.trim();
+      if (s[key]) el.classList.add('done');
+      attachItem(el);
+    });
+    updateProgress();
+
+    // Clear button
+    const clearBtn = document.getElementById('clearBtn');
+    let clearTouchMoved = false;
+    clearBtn.addEventListener('touchstart', () => { clearTouchMoved = false; }, { passive: true });
+    clearBtn.addEventListener('touchmove',  () => { clearTouchMoved = true;  }, { passive: true });
+    clearBtn.addEventListener('touchend', (e) => {
+      if (clearTouchMoved) return;
+      e.preventDefault();
+      clearAll();
+    });
+    clearBtn.addEventListener('click', clearAll);
+  });
+</script>
+</body>
+</html>
